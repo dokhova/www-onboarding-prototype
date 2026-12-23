@@ -51,7 +51,7 @@ button,input{font:inherit;color:inherit;border:0;background:none;padding:0}butto
 <div id="over"><button class="glass" id="chg"><svg width="20" height="17" viewBox="0 0 20 17" fill="none" stroke="#fff" stroke-width="1.700" stroke-linejoin="round"><path d="M3.500 11.500L1.500 4 12 1.300l.700 2.200"/><rect x="5" y="5" width="14" height="11" rx="2"/><path d="M6 14l4-4 3 2.500 2.500-2 3 2.500" /></svg>Изменить</button><button id="plus" aria-label="Добавить ещё фото или видео"></button><button class="glass" id="addm"></button></div><div id="dots"></div>
 <style>
 #pan{position:absolute;inset:auto 0 0;padding:0 16px var(--bot);transition:transform .38s cubic-bezier(.3,.1,.2,1)}
-html:not(.fr) .up #pan{transform:translateY(calc(var(--bot) - 54cqh))}html:not(.fr) #d-city,html:not(.fr) #d-sports{top:calc(var(--top) + 34px);transform:translateY(12px) scale(.98)}html:not(.fr) #d-city.on,html:not(.fr) #d-sports.on{transform:none}
+html:not(.fr) .up #pan{transform:translateY(calc(var(--bot) + 8px - 57cqh))}
 
 #bub{margin-bottom:6px;height:28px}
 #who{display:flex;align-items:center;gap:8px;font-size:32px;line-height:40px;font-weight:500;letter-spacing:-.43px}
@@ -61,22 +61,22 @@ html:not(.fr) .up #pan{transform:translateY(calc(var(--bot) - 54cqh))}html:not(.
 #chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin:4px -16px 0;padding:0 16px}#chips::-webkit-scrollbar{display:none}
 .chip{flex:none;height:32px;padding:0 13px;border-radius:999px;background:#00000061;display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;letter-spacing:.9px;text-transform:uppercase}
 .bars{display:inline-flex;gap:1.5px;align-items:flex-end}.bars i{width:5px;border-radius:1.5px;background:#fff5;height:8px}.bars i:nth-child(2){height:10.5px}.bars i:nth-child(3){height:12px}.bars i.f{background:#fff}
-#go{margin-top:32px}.cta{width:100%;height:50px;border-radius:25px;background:var(--teal);font-weight:500;font-size:17px;flex:none;transition:transform .15s,background .3s,color .3s}.cta:active{transform:scale(.98)}
+#pan #go{margin-top:32px;transition:opacity .22s,transform .3s var(--ease),visibility 0s}.fill #pan #go{display:none}#pan #go.off,.peeking #pan #go{opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .15s,transform .15s,visibility 0s .15s}.fill #pan{padding-bottom:calc(var(--bot) + 8px)}.cta{width:100%;height:50px;border-radius:25px;background:var(--teal);font-weight:500;font-size:17px;flex:none;transition:transform .15s,background .3s,color .3s}.cta:active{transform:scale(.98)}
 .cta.off{background:#0aa79e4d;color:#ffffff45}
 .shake{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 </style>
 <section id="pan"><div id="bub"></div><div id="who"></div><button id="cty"></button><div id="chips"></div><button class="cta" id="go">Продолжить</button></section>
 <style>
 #scr{position:absolute;inset:0;z-index:6;background:#1a1a1a73;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .28s}#scr.on{opacity:1;pointer-events:auto}
-.dg{position:absolute;z-index:7;left:8px;right:8px;top:50%;background:#262626;border-radius:24px;padding:16px;display:flex;flex-direction:column;box-shadow:0 20px 60px #0006;transform:translateY(-46%) scale(.96);opacity:0;visibility:hidden;transition:.28s var(--ease)}
-.dg.on{transform:translateY(-50%);opacity:1;visibility:visible}
-.dg h2{font-size:20px;line-height:26px;text-align:center;font-weight:500;letter-spacing:-.4px;margin:0 44px 22px;flex:none}
-.x{position:absolute;right:12px;top:8px;width:44px;height:44px;display:grid;place-items:center}.x span{width:32px;height:32px;border-radius:50%;background:#5b5b5b;border:1px solid #fff5;display:grid;place-items:center}
-.dg .cta{border-radius:8px;margin-top:14px}
+.dg{position:absolute;z-index:7;inset:0;background:#161616;padding:var(--top) 16px var(--bot);display:flex;flex-direction:column;transform:translateY(100%);visibility:hidden;transition:transform .36s var(--ease),visibility 0s .36s}
+.dg.on{transform:none;visibility:visible;transition:transform .36s var(--ease)}
+.dg h2{font-size:30px;line-height:1.08;font-weight:500;letter-spacing:-.43px;margin:8px 56px 20px 0;flex:none;text-wrap:balance}
+.x{position:absolute;right:10px;top:var(--top);width:44px;height:44px;display:grid;place-items:center}.x span{width:32px;height:32px;border-radius:50%;background:#5b5b5b;border:1px solid #fff5;display:grid;place-items:center}
+.dg .cta{margin-top:14px}
 .sr{position:relative;flex:none;margin-bottom:6px}.sr svg{position:absolute;left:14px;top:14px;pointer-events:none}
 .sr input{user-select:text;-webkit-user-select:text;-webkit-appearance:none;width:100%;height:46px;border-radius:16px;background:var(--fld);padding:0 14px 0 38px;font-size:16px;outline-offset:-2px}.sr input::placeholder{color:#fff8}
 .ls{overflow-y:auto;overscroll-behavior:contain;margin:0 -16px;padding:0 16px;scrollbar-width:none}
-#cl{height:min(352px,46cqh)}#sl{height:min(420px,54cqh)}.lv{animation:in .25s;margin:2px 0 8px!important}@keyframes in{from{opacity:0;transform:translateY(-6px)}}
+#cl{flex:1}#sl{flex:1}.lv{animation:in .25s;margin:2px 0 8px!important}@keyframes in{from{opacity:0;transform:translateY(-6px)}}
 .ls>button{display:flex;width:100%;height:44px;align-items:center;gap:10px;text-align:left;font-size:17px;font-weight:500;letter-spacing:-.4px;outline-offset:-2px}.ls>button>span:first-child{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:10px}
 .ls small{color:#fff8;font-size:14px;max-width:45%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rb{width:24px;height:24px;border-radius:50%;border:1.5px solid #fff6;flex:none}.rb.on{border:8px solid var(--teal);background:#fff}
@@ -86,16 +86,16 @@ html:not(.fr) .up #pan{transform:translateY(calc(var(--bot) - 54cqh))}html:not(.
 .lt{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:500;letter-spacing:-.4px;margin-bottom:8px}
 .lv{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:var(--fld);border-radius:25px;padding:2px;margin-bottom:16px}
 .lv button{height:46px;border-radius:23px;font-size:13px;font-weight:600;color:#fff8;letter-spacing:-.1px;transition:.2s}.lv .on{background:#fff;color:#000}
-.wb{position:relative}.wb::before{content:"";position:absolute;inset:88px 0 auto;height:52px;border-radius:16px;background:var(--fld)}
+.wb{position:relative;margin:auto 0}.wb::before{content:"";position:absolute;inset:88px 0 auto;height:52px;border-radius:16px;background:var(--fld)}
 .wh{position:relative;height:228px;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;padding:88px 0;outline:0;-webkit-mask:linear-gradient(#0000,#000 38%,#000 62%,#0000);mask:linear-gradient(#0000,#000 38%,#000 62%,#0000)}.wh::-webkit-scrollbar{display:none}
 .wh div{height:52px;line-height:52px;text-align:center;font-size:24px;font-weight:500;scroll-snap-align:center;cursor:pointer;color:#fff6}.wh .on{color:#fff;font-size:28px}
-#d-ok,#d-end{text-align:center;padding-top:40px}#d-ok h2,#d-end h2{margin:22px 20px 8px;line-height:21px}.dg p{color:#fff8;font-size:15px;line-height:17px;margin-bottom:38px}
+#d-end{text-align:center}#d-end>div{margin-top:auto}#d-end h2{margin:22px 20px 8px}#d-end p{color:#fff9;margin-bottom:auto}
 #toast{position:absolute;z-index:9;left:16px;right:16px;top:var(--top);background:#fff;color:#111;border-radius:16px;padding:12px 16px;font-size:15px;font-weight:500;text-align:center;transform:translateY(-200px);transition:.35s var(--ease)}#toast.on{transform:none}
 </style>
 <div id="scr"></div>
-<section class="dg" id="d-age" role="dialog"><h2>Выберите возраст</h2><button class="x" aria-label="Закрыть"><span><svg width="11" height="11" viewBox="0 0 14 14" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg></span></button><div class="wb"><div class="wh" id="wa" tabindex="0" aria-label="Возраст"></div></div><button class="cta" id="ageok">Продолжить</button></section>
-<section class="dg" id="d-city" role="dialog"><h2>Выберите город</h2><button class="x" aria-label="Закрыть"><span><svg width="11" height="11" viewBox="0 0 14 14" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg></span></button><div class="sr"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="7.500" cy="7.500" r="5"/><path d="M11.500 11.500l4 4"/></svg><input id="q" type="search" placeholder="Найти город" autocomplete="off" autocorrect="off" aria-label="Найти город"></div><div class="ls" id="cl"></div></section>
-<section class="dg" id="d-sports" role="dialog"><h2>Выберите направления</h2><button class="x" aria-label="Закрыть"><span><svg width="11" height="11" viewBox="0 0 14 14" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg></span></button><div class="sr"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="7.500" cy="7.500" r="5"/><path d="M11.500 11.500l4 4"/></svg><input id="sq" type="search" placeholder="Поиск по направлениям" autocomplete="off" aria-label="Поиск по направлениям"></div><div class="ls" id="sl"></div><button class="cta" id="spok">Сохранить</button></section>
+<section class="dg" id="d-age" role="dialog"><h2>Сколько вам лет?</h2><button class="x" aria-label="Закрыть"><span><svg width="11" height="11" viewBox="0 0 14 14" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg></span></button><div class="wb"><div class="wh" id="wa" tabindex="0" aria-label="Возраст"></div></div><button class="cta" id="ageok">Продолжить</button></section>
+<section class="dg" id="d-city" role="dialog"><h2>В каком вы городе?</h2><button class="x" aria-label="Закрыть"><span><svg width="11" height="11" viewBox="0 0 14 14" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg></span></button><div class="sr"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="7.500" cy="7.500" r="5"/><path d="M11.500 11.500l4 4"/></svg><input id="q" type="search" placeholder="Найти город" autocomplete="off" autocorrect="off" aria-label="Найти город"></div><div class="ls" id="cl"></div></section>
+<section class="dg" id="d-sports" role="dialog"><h2>Чем занимаетесь или хотите начать?</h2><button class="x" aria-label="Закрыть"><span><svg width="11" height="11" viewBox="0 0 14 14" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg></span></button><div class="sr"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="7.500" cy="7.500" r="5"/><path d="M11.500 11.500l4 4"/></svg><input id="sq" type="search" placeholder="Поиск по направлениям" autocomplete="off" aria-label="Поиск по направлениям"></div><div class="ls" id="sl"></div><button class="cta" id="spok">Сохранить</button></section>
 <section class="dg" id="d-end" role="dialog"><button class="x" aria-label="Закрыть"><span><svg width="11" height="11" viewBox="0 0 14 14" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg></span></button><div><svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="#B1FFE4"/><path d="M17 28.500l8 8 14-18" fill="none" stroke="#262626" stroke-width="5"/></svg></div><h2>Здесь прототип заканчивается</h2><p>Дальше открывается главная</p><button class="cta" id="again">Пройти заново</button></section>
 <div id="toast" role="status"></div><input type="file" id="file" accept="image/*,video/*" multiple hidden>
 </div></div>
@@ -134,7 +134,7 @@ $('file').addEventListener('cancel',()=>picking=0);$('file').onchange=async e=>{
 async function peek(){const T=$('trk');app.classList.add('peeking');T.classList.add('peek');await wait(1250);T.classList.remove('peek');app.classList.remove('peeking')}
 let tt;function toast(x){$('toast').textContent=x;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2800)}
 /* шаги прямо поверх кадра */
-function set(s,auto=true){step=s;render();if(s==='name'){if(!auto)return;focusName()}else if(auto)setTimeout(()=>{if(step!==s)return;if(s==='age'&&!S.age)open('age');if(s==='city'&&!S.city)open('city');if(s==='sports'&&!Object.keys(S.sports).length)open('sports')},180)}
+function set(s,auto=true){step=s;render();if(s==='name'){if(!auto)return;focusName()}else if(auto){const now=document.querySelector('.dg.on'),go=()=>{if(step!==s)return;if(s==='age'&&!S.age)open('age');else if(s==='city'&&!S.city)open('city');else if(s==='sports'&&!Object.keys(S.sports).length)open('sports');else dlg()};now?go():setTimeout(go,120)}}
 const okStep=()=>step==='name'?!!$('nm')?.value.trim():step==='age'?!!S.age:step==='city'?!!S.city:step==='sports'?!!Object.keys(S.sports).length:true;
 const HINT={name:'Введите теперь своё имя',age:'Укажите ваш возраст',city:'Укажите ваш город',sports:'Выберите направления'};
 function render(){const f=['name','age','city','sports'].includes(step),d=step==='done',n=['name','age','city','sports','done'].indexOf(step);
@@ -158,7 +158,7 @@ function tail(){const B=$('bub'),b=B.firstChild;if(B.hidden||!b)return;let x,w;i
   else{const e=step==='age'?$('who').lastChild:step==='city'?$('cty'):$('chips').firstChild;x=e.offsetLeft-(step==='age'?$('who').firstChild.offsetLeft:step==='city'?$('cty').offsetLeft:e.offsetLeft);w=e.offsetWidth;if(step==='city'){const r=document.createRange();r.selectNodeContents(e);w=r.getBoundingClientRect().width/($('app').getBoundingClientRect().width/$('app').offsetWidth)}}
   const c=x+w/2,l=Math.max(0,Math.min(c-b.offsetWidth/2,B.offsetWidth-b.offsetWidth));B.style.marginLeft=l+'px';b.style.setProperty('--tx',Math.max(20,Math.min(b.offsetWidth-20,c-l))+'px')}
 function cta(){const o=step!=='empty'&&okStep();$('go').classList.toggle('off',!o);$('go').setAttribute('aria-disabled',!o)}
-function nameOk(){const v=$('nm').value.trim().replace(/\s+/g,' ');if(!/^\p{L}[\p{L}\s'’-]*$/u.test(v)){toast('В имени могут быть только буквы');$('nm').focus();return}S.name=v[0].toUpperCase()+v.slice(1);step='';$('nm').blur();set('age')}
+function nameOk(){const v=$('nm').value.trim().replace(/\s+/g,' ');if(!/^\p{L}[\p{L}\s'’-]*$/u.test(v)){toast('В имени могут быть только буквы');$('nm').focus();return}S.name=v[0].toUpperCase()+v.slice(1);const all=S.age&&S.city&&Object.keys(S.sports).length;step='';$('nm').blur();if(all){step='done';render();dots();open('age')}else set('age')}
 $('go').onpointerdown=e=>{if(step==='name')e.preventDefault()};
 $('go').onclick=()=>{if(step==='empty')return;if(step==='name'){if(okStep())nameOk();else{focusName();const b=$('who');b.classList.remove('shake');b.offsetWidth;b.classList.add('shake')}return}
   if(!okStep())return open(step);if(step==='age')set('city');else if(step==='city')set('sports');else if(step==='sports')finish();else dlg('end')};
@@ -175,7 +175,10 @@ let st;const later=()=>{clearTimeout(st);if(typing())size();else st=setTimeout(s
 addEventListener('resize',later);window.visualViewport?.addEventListener('resize',later);window.visualViewport?.addEventListener('scroll',()=>{if(phone()&&typing()&&scrollY)scrollTo(0,0)});addEventListener('focusout',later);size();
 for(const x of [app,$('car')])x.addEventListener('scroll',()=>{x.scrollTop=x.scrollLeft=0});
 /* окна */
-function dlg(n){document.activeElement?.blur?.();document.querySelectorAll('.dg').forEach(s=>s.classList.toggle('on',s.id==='d-'+n));$('scr').classList.toggle('on',!!n)}
+function dlg(n){document.activeElement?.blur?.();const o=document.querySelector('.dg.on'),N=n?$('d-'+n):null;$('scr').classList.toggle('on',!!n);if(o===N)return;
+  if(o&&N){/* следующий шаг приезжает сбоку поверх текущего */N.style.cssText='transition:none;transform:translateX(100%);visibility:visible;z-index:8';N.offsetWidth;N.style.transition='';N.classList.add('on');N.style.transform='';
+    setTimeout(()=>{o.style.transition='none';o.classList.remove('on');o.offsetWidth;o.style.transition='';N.style.cssText=''},380)}
+  else{o?.classList.remove('on');N?.classList.add('on')}}
 $('scr').onclick=()=>dlg();document.querySelectorAll('.x').forEach(b=>b.onclick=()=>dlg());
 function open(n){if(n==='age'){dlg(n);Ag.go((S.age||29)-18)}if(n==='city'){$('q').value='';cities();dlg(n)}if(n==='sports'){draft={...S.sports};exp='';$('sq').value='';sports();$('sl').scrollTop=0;dlg(n)}}
 /* барабан возраста, открывается на 29 (1997 год рождения) */
@@ -186,11 +189,11 @@ function wheel(id,items,cb){const w=$(id);let last=-1,tm;items.forEach((x,i)=>{c
     if(c!==last){if(last>=0)w.children[last].className='';w.children[c].className='on';last=c}}
   w.onscroll=()=>{requestAnimationFrame(paint);clearTimeout(tm);tm=setTimeout(()=>cb&&cb(),140)};return o}
 const Ag=wheel('wa',[...Array(63)].map((_,i)=>i+18+' '+yr(i+18)));
-$('ageok').onclick=()=>{S.age=Ag.i()+18;dlg();if(step==='age')set('city');else render()};
+$('ageok').onclick=()=>{S.age=Ag.i()+18;if(step==='age')set('city');else{dlg();render()}};
 const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[-’'().]/g,' ').normalize('NFD').replace(/и\u0306/g,'й').replace(/[\u0300-\u036f]/g,'').trim();
 let world=null,wf=false;Promise.resolve(JSON.parse(document.getElementById('wj').textContent)).then(j=>{world=j.r.map(r=>({n:r[0],s:j.c[r[2]],k:norm(r[0].replace(/ ?\((.+)\)/,'|$1')+'|'+r[1]+'|'+r[3])}));if($('q').value)cities()}).catch(()=>{wf=true;if($('q').value)cities()});
 const R2=[['Москва','','мск'],['Санкт-Петербург','','питер|спб|петербург'],...RU.map(r=>r.split('|'))].map(([n,s,a])=>({n,s:s||'',k:norm(n+'|'+(a||''))}));
-const row=c=>{const b=E('button');b.append(E('span','',c.n));if(c.s)b.append(E('small','',c.s));b.append(E('span','rb'+(S.city===c.n?' on':'')));b.onclick=()=>{S.city=c.n;b.lastChild.className='rb on';setTimeout(()=>{dlg();if(step==='city')set('sports');else render()},180)};return b};
+const row=c=>{const b=E('button');b.append(E('span','',c.n));if(c.s)b.append(E('small','',c.s));b.append(E('span','rb'+(S.city===c.n?' on':'')));b.onclick=()=>{S.city=c.n;b.lastChild.className='rb on';setTimeout(()=>{if(step==='city')set('sports');else{dlg();render()}},140)};return b};
 function cities(){const q=norm($('q').value),L=$('cl');let r=R2;if(q){const rk=c=>{const k='|'+c.k+'|';return k.includes('|'+q+'|')?0:k.includes('|'+q)?1:k.includes(' '+q)?2:9},f=l=>{const o=[[],[],[]];for(const c of l){const x=rk(c);if(x<9)o[x].push(c)}return o},a=f(R2),b=f(world||[]);r=[0,1,2].flatMap(i=>[...a[i],...b[i]]).slice(0,60)}
   L.replaceChildren(...(r.length?r.map(row):[E('p','nf',wf?'Мировой список не загрузился, обновите страницу':!world?'Ищем…':'Такого города не нашли, проверьте написание')]));L.scrollTop=0}
 $('q').oninput=cities;for(const [l,i] of [['cl','q'],['sl','sq']]){$(l).addEventListener('touchmove',()=>$(i).blur(),{passive:true});$(i).onkeydown=e=>{if(e.key==='Enter')$(i).blur()}}
