@@ -12,7 +12,7 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#fff;font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
 button,input{font:inherit;color:inherit;border:0;background:none;padding:0}button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:2px solid var(--mint);outline-offset:2px}h1,h2,p{margin:0}[hidden]{display:none!important}
-#app{position:fixed;left:0;top:0;width:100%;height:var(--h,100%);container-type:size;overflow:hidden;overflow:clip;background:#0a1110;user-select:none;-webkit-user-select:none}
+#app{position:fixed;left:0;top:0;width:100%;height:var(--h,100%);container-type:size;overflow:hidden;overflow:clip;background:#0e0e0e;user-select:none;-webkit-user-select:none}
 #sb,#hi,.hw{display:none}
 .fr{background:radial-gradient(circle at 50% 55%,#00a89d59,#000 62%)}
 .fr #ph{position:fixed;left:50%;top:50%;width:417px;height:876px;transform:translate(-50%,-50%) scale(var(--s,1));border-radius:67px;background:linear-gradient(135deg,#8b8f92,#3a3d40 22%,#5d6164 50%,#2b2d2f 78%,#85898c);box-shadow:inset 0 0 0 1.5px #ffffff40,0 40px 100px #000c;--top:64px;--bot:40px}
@@ -28,7 +28,7 @@ button,input{font:inherit;color:inherit;border:0;background:none;padding:0}butto
 <div id="ph"><i class="hw" style="left:-3px;top:168px;height:32px"></i><i class="hw" style="left:-3px;top:226px;height:62px"></i><i class="hw" style="left:-3px;top:302px;height:62px"></i><i class="hw" style="right:-3px;top:250px;height:98px"></i>
 <div id="app"><div id="sb" aria-hidden="true"><span>9:41</span><svg width="78" height="14" viewBox="0 0 78 14" fill="#fff"><rect x="0" y="8" width="3.200" height="5" rx="1"/><rect x="5" y="6" width="3.200" height="7" rx="1"/><rect x="10" y="3.500" width="3.200" height="9.500" rx="1"/><rect x="15" y="1" width="3.200" height="12" rx="1"/><path d="M25 5a11 11 0 0 1 15 0M27.500 8a7 7 0 0 1 10 0" fill="none" stroke="#fff" stroke-width="2"/><circle cx="32.500" cy="11.300" r="1.700"/><rect x="47.500" y="1" width="24" height="12" rx="4" fill="none" stroke="#fff" opacity=".45"/><rect x="49.500" y="3" width="20" height="8" rx="2.300"/><path d="M73.500 5v4a2.200 2.200 0 0 0 0-4z" opacity=".5"/></svg></div><div id="hi"></div>
 <style>
-#car{position:absolute;inset:0 0 auto;height:100%;}#shade,#shade::before{position:absolute;pointer-events:none;left:0;right:0;bottom:0}#shade{height:52%;background:linear-gradient(#0000,#0c1413a6 50%,#0a1110f0);opacity:0;transition:opacity .5s}#shade::before{content:"";top:22%;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);-webkit-mask:linear-gradient(#0000,#000 45%);mask:linear-gradient(#0000,#000 45%)}.done:not(.addon) #shade{opacity:1}
+#car{position:absolute;inset:0 0 auto;height:100%;}#shade,#shade::before{position:absolute;pointer-events:none;left:0;right:0;bottom:0}#shade{height:52%;background:linear-gradient(#0000,#111111a6 50%,#0e0e0ef0);opacity:0;transition:opacity .5s}#shade::before{content:"";top:22%;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);-webkit-mask:linear-gradient(#0000,#000 45%);mask:linear-gradient(#0000,#000 45%)}.done:not(.addon) #shade,.fill:not(.addon) #shade{opacity:1}
 #trk{display:flex;height:100%;overflow-x:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}#trk::-webkit-scrollbar{display:none}.done #trk,.fill #trk{overflow-x:auto;touch-action:pan-x}
 .sl{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;overflow:hidden;background:#111}
 .sl img,.sl video{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;pointer-events:none}
@@ -40,7 +40,7 @@ button,input{font:inherit;color:inherit;border:0;background:none;padding:0}butto
 .bub{position:relative;background:var(--mint);color:#000;border-radius:999px;padding:6px 14px;font-size:14px;line-height:1.05;font-weight:600;letter-spacing:-.2px;display:inline-flex;gap:6px;align-items:center;animation:bob 1.8s ease-in-out infinite}
 .bub::after{content:"";position:absolute;left:var(--tx,50%);width:11px;height:11px;margin-left:-6px;bottom:-4px;background:inherit;transform:rotate(45deg);border-radius:3px}#bub .bub{transition:opacity .2s,transform .2s}#bub .bub::after{transition:left .25s var(--ease)}#bub .gone{opacity:0;animation:none;transform:translateY(6px)}.bub.up{margin-top:14px}.bub.up::after{bottom:auto;top:-4px}@keyframes bob{50%{transform:translateY(3px)}}
 .spin{width:18px;height:18px;border:2.5px solid #fff5;border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
-#veil{position:absolute;inset:0;background:linear-gradient(#021d20a6,#021f20a6 55%,#062b29f2 86%,#072826);opacity:0;pointer-events:none;transition:opacity .28s}.fill #veil{opacity:1}
+#veil{position:absolute;inset:0;background:#0000007a;opacity:0;pointer-events:none;transition:opacity .28s}html:not(.fr) .up #veil{opacity:1}
 #head{position:absolute;inset:var(--top) 0 auto;text-align:center;font-size:17px;font-weight:500;letter-spacing:.3px;pointer-events:none;text-shadow:0 1px 8px #0004}
 #over{position:absolute;left:0;right:0;top:calc(50% - 14px);display:flex;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s .3s}#more{position:absolute;bottom:calc(100% + 12px);white-space:nowrap}.done #over,.fill #over{opacity:1;transition:opacity .2s}.done #over button,.fill #over button{pointer-events:auto}#over [hidden]{display:none}#plus{position:absolute;left:calc(50% + 92px);width:44px;height:44px;border-radius:50%;background:#ffffff4d;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:grid;place-items:center;box-shadow:0 10px 30px #0003}.up #over{opacity:0!important;visibility:hidden}.fill.multi #dots{opacity:1;pointer-events:auto;left:0;right:0;justify-content:center;bottom:calc(50% - 64px)}.up #dots{opacity:0!important}
 .addon #over{opacity:0;visibility:hidden}
@@ -67,7 +67,7 @@ html:not(.fr) .up #pan{transform:translateY(calc(var(--bot) - 54cqh))}html:not(.
 </style>
 <section id="pan"><div id="bub"></div><div id="who"></div><button id="cty"></button><div id="chips"></div><button class="cta" id="go">Продолжить</button></section>
 <style>
-#scr{position:absolute;inset:0;z-index:6;background:#5a646480;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .28s}#scr.on{opacity:1;pointer-events:auto}
+#scr{position:absolute;inset:0;z-index:6;background:#1a1a1a73;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .28s}#scr.on{opacity:1;pointer-events:auto}
 .dg{position:absolute;z-index:7;left:8px;right:8px;top:50%;background:#262626;border-radius:24px;padding:16px;display:flex;flex-direction:column;box-shadow:0 20px 60px #0006;transform:translateY(-46%) scale(.96);opacity:0;visibility:hidden;transition:.28s var(--ease)}
 .dg.on{transform:translateY(-50%);opacity:1;visibility:visible}
 .dg h2{font-size:20px;line-height:26px;text-align:center;font-weight:500;letter-spacing:-.4px;margin:0 44px 22px;flex:none}
