@@ -48,7 +48,7 @@ button,input,textarea{font:inherit;color:inherit;border:0;background:none;paddin
 #dots button{height:28px;padding:0 2px;display:grid;place-items:center}#dots i{display:block;width:6px;height:6px;border-radius:3px;background:#fff8;transition:.3s}#dots .on i{width:28px;background:#fff}
 </style>
 <div id="car"><div id="trk" tabindex="-1" aria-label="Фото и видео профиля"></div></div><div id="veil"></div><div id="shade"></div><header id="head">Создание профиля</header>
-<div id="over"><button class="glass" id="chg"><svg width="20" height="17" viewBox="0 0 20 17" fill="none" stroke="#fff" stroke-width="1.700" stroke-linejoin="round"><path d="M3.500 11.500L1.500 4 12 1.300l.700 2.200"/><rect x="5" y="5" width="14" height="11" rx="2"/><path d="M6 14l4-4 3 2.500 2.500-2 3 2.500" /></svg>Изменить</button><button class="glass" id="addm"></button></div><div id="dots"></div>
+<div id="over"><button class="glass" id="chg"><svg width="20" height="17" viewBox="0 0 20 17" fill="none" stroke="#fff" stroke-width="1.700" stroke-linejoin="round"><path d="M3.500 11.500L1.500 4 12 1.300l.700 2.200"/><rect x="5" y="5" width="14" height="11" rx="2"/><path d="M6 14l4-4 3 2.500 2.500-2 3 2.500" /></svg>Изменить</button></div><div id="dots"></div>
 <style>
 #pan{position:absolute;inset:auto 0 0;padding:0 16px var(--bot);transition:transform .38s cubic-bezier(.3,.1,.2,1)}
 
@@ -125,8 +125,8 @@ let dg=null;$('trk').onpointerdown=e=>{if(e.pointerType!=='mouse'){cancelAnimati
 addEventListener('pointermove',e=>{if(dg){const T=$('trk');T.style.scrollSnapType='none';T.scrollLeft=dg.s-(e.clientX-dg.x)/dg.k}});
 addEventListener('pointerup',e=>{if(dg){const d=e.clientX-dg.x,i=dg.i;dg=null;if(Math.abs(d)>4)to(Math.abs(d)>40?i+(d<0?1:-1):i)}});
 addEventListener('keydown',e=>{if(step==='done'&&!document.querySelector('.dg.on')){if(e.key==='ArrowRight')to(cur+1);if(e.key==='ArrowLeft')to(cur-1)}if(e.key==='Escape')document.querySelector('.dg.on .x')?.click()});
-let picking=0;const pick=m=>{mode=m;picking=Date.now();$('file').multiple=m==='add';$('file').click()};$('chg').onclick=()=>pick('change');$('addm').onclick=()=>!busy&&pick('add');$('addm').onpointerdown=e=>e.preventDefault();
-function over(){const d=step==='done';$('chg').hidden=!d;$('addm').hidden=d;$('addm').innerHTML=busy?'<span class="spin"></span>Загружаем':PLUS+'Добавить ещё';app.classList.toggle('multi',media.length>1)}
+let picking=0;const pick=m=>{mode=m;picking=Date.now();$('file').multiple=m==='add';$('file').click()};$('chg').onclick=()=>pick('change');
+function over(){const d=step==='done';$('chg').hidden=!d;app.classList.toggle('multi',media.length>1)}
 $('file').addEventListener('cancel',()=>picking=0);$('file').onchange=async e=>{picking=0;const l=[...e.target.files].slice(0,8).map(f=>({u:URL.createObjectURL(f),v:/^video/.test(f.type)||/\.(mov|mp4|webm|m4v)$/i.test(f.name)}));e.target.value='';if(!l.length)return;
   busy=true;const at=cur;slides();over();if(step!=='empty')to(at,'instant');const ok=[];
   await Promise.all([wait(250),...l.map(m=>new Promise(r=>{const x=E(m.v?'video':'img');let end=0;const done=g=>{if(end++)return;clearTimeout(t);if(g)ok.push(m);else toast('Этот файл не открылся, попробуйте другой');r()},t=setTimeout(done,6000,1);if(m.v){x.muted=true;x.preload='metadata';x.onloadedmetadata=()=>done(1)}else x.onload=()=>done(1);x.onerror=()=>done(0);x.src=m.u;if(m.v)x.load()}))]);
