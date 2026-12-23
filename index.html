@@ -141,7 +141,7 @@ const okStep=()=>step==='name'?!!$('nm')?.value.trim():step==='age'?!!S.age:step
 const HINT={name:'Введите теперь своё имя',sex:'Укажите ваш пол',about:'Расскажите о себе',age:'Сколько вам лет?',city:'Укажите ваш город',sports:'Выберите направления'};
 function render(){const f=['name','sex','age','city','sports','about'].includes(step),d=step==='done',n=['name','sex','age','city','sports','about','done'].indexOf(step);for(const x of ['sex','age','about'])app.classList.toggle('s-'+x,step===x);if(step==='sex')sexes();
   app.classList.toggle('has',media.length>0);app.classList.toggle('fill',f);if(step!=='name'&&step!=='about')app.classList.remove('up');app.classList.toggle('done',d);
-  const B=$('bub');B.hidden=!f;const need=step==='sex'||step==='about'||step==='age'||(step==='city'&&!S.city)||(step==='sports'&&!Object.keys(S.sports).length);B.replaceChildren();if(f&&need){B.append(E('div','bub',HINT[step]))}
+  const B=$('bub');B.hidden=!f;const need=step==='name'||step==='sex'||step==='about'||step==='age'||(step==='city'&&!S.city)||(step==='sports'&&!Object.keys(S.sports).length);B.replaceChildren();if(f&&need){B.append(E('div','bub',HINT[step]))}
   if(!need&&f)B.hidden=true;over();
   const W=$('who');W.hidden=n<0;W.replaceChildren();B.style.marginLeft='0';
   if(step==='name'){const i=E('input');i.id='nm';i.value=S.name;Object.assign(i,{placeholder:'Ваше имя',maxLength:20,autocomplete:'given-name',spellcheck:false,enterKeyHint:'next'});i.setAttribute('aria-label','Ваше имя');i.setAttribute('autocapitalize','words');i.setAttribute('autocorrect','off');W.append(i);
@@ -155,7 +155,7 @@ function render(){const f=['name','sex','age','city','sports','about'].includes(
   $('go').hidden=step==='shown';cta();
   tail();hint();if(d)app.style.setProperty('--ph',$('pan').offsetHeight+'px')}
 /* начал печатать: подсказка уходит, место под неё остаётся */
-function hint(){const b=$('bub').firstChild,n=step==='about'?$('ab'):$('nm');if(b&&n){b.classList.toggle('gone',!!n.value);if(!n.value)tail()}}
+function hint(){const b=$('bub').firstChild,n=step==='about'?$('ab'):$('nm');if(b&&n){const g=!!n.value||document.activeElement===n;b.classList.toggle('gone',g);if(!g)tail()}}
 function tail(){const B=$('bub'),b=B.firstChild;if(B.hidden||!b)return;let x,w;if(step==='name'||step==='about'){const n=step==='name'?$('nm'):$('ab'),m=E('span','',n.value||n.placeholder);m.style.cssText='position:absolute;visibility:hidden;white-space:pre;letter-spacing:-.43px';m.style.fontSize=getComputedStyle(n).fontSize;$('pan').append(m);x=0;w=Math.min(m.offsetWidth,$('pan').offsetWidth-32);m.remove()}
   else if(step==='sex'){x=0;w=$('who').firstChild.offsetWidth}else{const e=step==='age'?$('who').lastChild:step==='city'?$('cty'):$('chips').firstChild;x=e.offsetLeft-(step==='age'?$('who').firstChild.offsetLeft:step==='city'?$('cty').offsetLeft:e.offsetLeft);w=e.offsetWidth;if(step==='city'){const r=document.createRange();r.selectNodeContents(e);w=r.getBoundingClientRect().width/($('app').getBoundingClientRect().width/$('app').offsetWidth)}}
   const c=x+w/2,l=Math.max(0,Math.min(c-b.offsetWidth/2,B.offsetWidth-b.offsetWidth));B.style.marginLeft=l+'px';b.style.setProperty('--tx',Math.max(20,Math.min(b.offsetWidth-20,c-l))+'px')}
