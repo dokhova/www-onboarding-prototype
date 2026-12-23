@@ -50,8 +50,8 @@ button,input{font:inherit;color:inherit;border:0;background:none;padding:0}butto
 <div id="car"><div id="trk" tabindex="-1" aria-label="Фото и видео профиля"></div></div><div id="veil"></div><div id="shade"></div><header id="head">Создание профиля</header>
 <div id="over"><button class="glass" id="chg"><svg width="20" height="17" viewBox="0 0 20 17" fill="none" stroke="#fff" stroke-width="1.700" stroke-linejoin="round"><path d="M3.500 11.500L1.500 4 12 1.300l.700 2.200"/><rect x="5" y="5" width="14" height="11" rx="2"/><path d="M6 14l4-4 3 2.500 2.500-2 3 2.500" /></svg>Изменить</button><button class="bub" id="more">Не забудь добавить ещё фото или видео</button></div><div id="dots"></div>
 <style>
-#pan{position:absolute;inset:auto 0 0;padding:0 16px var(--bot);transition:transform .45s var(--ease)}
-html:not(.fr) .nm #pan{transform:translateY(calc(var(--bot) - 54cqh))}html:not(.fr) #d-city,html:not(.fr) #d-sports{top:calc(var(--top) + 34px);transform:translateY(12px) scale(.98)}html:not(.fr) #d-city.on,html:not(.fr) #d-sports.on{transform:none}
+#pan{position:absolute;inset:auto 0 0;padding:0 16px var(--bot);transition:transform .38s cubic-bezier(.3,.1,.2,1)}
+html:not(.fr) .up #pan{transform:translateY(calc(var(--bot) - 54cqh))}html:not(.fr) #d-city,html:not(.fr) #d-sports{top:calc(var(--top) + 34px);transform:translateY(12px) scale(.98)}html:not(.fr) #d-city.on,html:not(.fr) #d-sports.on{transform:none}
 
 #bub{margin-bottom:6px;height:28px}
 #who{display:flex;align-items:center;gap:8px;font-size:32px;line-height:40px;font-weight:500;letter-spacing:-.43px}
@@ -131,16 +131,16 @@ $('file').onchange=async e=>{const l=[...e.target.files].slice(0,8).map(f=>({u:U
   slides();if(first){cur=0;to(0,'instant');dots();step='shown';render();$('trk').classList.add('peek');await wait(2400);$('trk').classList.remove('peek');set('name',false)}else to(i,'instant');if(step==='done')render()};
 let tt;function toast(x){$('toast').textContent=x;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2800)}
 /* шаги прямо поверх кадра */
-function set(s,auto=true){step=s;render();if(s==='name'){if(!auto)return;const n=$('nm');n.focus({preventScroll:true});n.setSelectionRange(99,99)}else if(auto)setTimeout(()=>{if(step!==s)return;if(s==='age'&&!S.age)open('age');if(s==='city'&&!S.city)open('city');if(s==='sports'&&!Object.keys(S.sports).length)open('sports')},350)}
+function set(s,auto=true){step=s;render();if(s==='name'){if(!auto)return;focusName()}else if(auto)setTimeout(()=>{if(step!==s)return;if(s==='age'&&!S.age)open('age');if(s==='city'&&!S.city)open('city');if(s==='sports'&&!Object.keys(S.sports).length)open('sports')},350)}
 const okStep=()=>step==='name'?!!$('nm')?.value.trim():step==='age'?!!S.age:step==='city'?!!S.city:step==='sports'?!!Object.keys(S.sports).length:true;
 const HINT={name:'Введите теперь своё имя',age:'Укажите дату рождения',city:'Укажите ваш город',sports:'Выберите направления'};
 function render(){const f=['name','age','city','sports'].includes(step),d=step==='done',n=['name','age','city','sports','done'].indexOf(step);
-  app.classList.toggle('has',media.length>0);app.classList.toggle('fill',f);app.classList.toggle('nm',step==='name'||step==='shown'||(step===''));app.classList.toggle('done',d);
+  app.classList.toggle('has',media.length>0);app.classList.toggle('fill',f);if(step!=='name')app.classList.remove('up');app.classList.toggle('done',d);
   const B=$('bub');B.hidden=!f;const need=step==='name'||step==='age'||(step==='city'&&!S.city)||(step==='sports'&&!Object.keys(S.sports).length);B.replaceChildren();if(f&&need){B.append(E('div','bub',HINT[step]))}
   if(!need&&f)B.hidden=true;$('more').hidden=media.length>1;
   const W=$('who');W.hidden=n<0;W.replaceChildren();B.style.marginLeft='0';
   if(step==='name'){const i=E('input');i.id='nm';i.value=S.name;Object.assign(i,{placeholder:'Ваше имя',maxLength:20,autocomplete:'given-name',spellcheck:false,enterKeyHint:'next'});i.setAttribute('aria-label','Ваше имя');i.setAttribute('autocapitalize','words');i.setAttribute('autocorrect','off');W.append(i);
-    i.oninput=()=>{cta();hint()};i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('go').click()}};i.addEventListener('touchend',e=>{if(document.activeElement!==i){e.preventDefault();i.focus({preventScroll:true})}});i.onfocus=()=>{i.placeholder='Саша';hint()};i.onblur=()=>{i.placeholder='Ваше имя';hint();setTimeout(()=>{if(step==='name'&&i.isConnected&&document.activeElement!==i&&!document.hidden&&document.hasFocus()&&i.value.trim())nameOk()},120)}}
+    i.oninput=()=>{cta();hint()};i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('go').click()}};i.addEventListener('touchend',e=>{if(document.activeElement!==i){e.preventDefault();focusName()}});i.onfocus=()=>{app.classList.add('up');i.placeholder='Саша';hint()};i.onblur=()=>{app.classList.remove('up');i.placeholder='Ваше имя';hint();setTimeout(()=>{if(step==='name'&&i.isConnected&&document.activeElement!==i&&!document.hidden&&document.hasFocus()&&i.value.trim())nameOk()},120)}}
   else if(n>0){W.append(E('span',d?'':'dim',S.name));if(step==='age'){const a=E('button',S.age?'':'dim',S.age||'Возраст');a.onclick=()=>open('age');W.append(a)}else W.append(E('span','dim',S.age));
     if(d){const p=E('button');p.ariaLabel='Изменить имя и возраст';p.style.cssText='width:44px;height:44px;display:grid;place-items:center;flex:none';p.innerHTML='<svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round"><path d="M1 14.500h16M2 11.500L13 1.500"/></svg>';p.onclick=()=>set('name');W.append(p)}}
   const C=$('cty');C.hidden=n<2;C.textContent=S.city||'Выбрать город';C.className=S.city?'':'ask';C.onclick=()=>open('city');
@@ -157,9 +157,11 @@ function tail(){const B=$('bub'),b=B.firstChild;if(B.hidden||!b)return;let x,w;i
 function cta(){const o=step!=='empty'&&okStep();$('go').classList.toggle('off',!o);$('go').setAttribute('aria-disabled',!o)}
 function nameOk(){const v=$('nm').value.trim().replace(/\s+/g,' ');if(!/^\p{L}[\p{L}\s'’-]*$/u.test(v)){toast('В имени могут быть только буквы');$('nm').focus();return}S.name=v[0].toUpperCase()+v.slice(1);step='';$('nm').blur();set('age')}
 $('go').onpointerdown=e=>{if(step==='name')e.preventDefault()};
-$('go').onclick=()=>{if(step==='empty')return;if(step==='name'){if(okStep())nameOk();else{$('nm').focus();const b=$('who');b.classList.remove('shake');b.offsetWidth;b.classList.add('shake')}return}
+$('go').onclick=()=>{if(step==='empty')return;if(step==='name'){if(okStep())nameOk();else{focusName();const b=$('who');b.classList.remove('shake');b.offsetWidth;b.classList.add('shake')}return}
   if(!okStep())return open(step);if(step==='age')set('city');else if(step==='city')set('sports');else if(step==='sports')finish();else dlg('end')};
-/* клавиатура: на телефоне поле имени заранее стоит в верхней половине, поэтому при вводе ничего не сдвигается.
+/* поле на миг прозрачное: так iOS не прокручивает страницу сама, и подъём остаётся одним плавным движением */
+function focusName(){const n=$('nm');app.classList.add('up');n.style.opacity=0;n.focus({preventScroll:true});n.setSelectionRange(99,99);setTimeout(()=>n.style.opacity='',60)}
+/* клавиатура: поле имени стоит внизу и поднимается один раз, по нажатию.
    Высота экрана берётся только без клавиатуры, чтобы фото не перерисовывалось */
 const phone=()=>!document.documentElement.classList.contains('fr'),typing=()=>document.activeElement?.tagName==='INPUT'&&document.activeElement.type!=='file',vh=()=>Math.min(innerHeight,visualViewport?.height||1e5);
 let full=0,low=0;
